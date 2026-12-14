@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import * as Tabs from '@radix-ui/react-tabs';
@@ -15,6 +15,7 @@ interface MarkdownPreviewProps {
 export function MarkdownPreview({ formData }: MarkdownPreviewProps) {
   const [activeTab, setActiveTab] = useState('preview');
   const [copied, setCopied] = useState(false);
+  const [fading, setFading] = useState(false);
 
   const generateMarkdown = () => {
     const lines: string[] = [];
@@ -108,6 +109,12 @@ export function MarkdownPreview({ formData }: MarkdownPreviewProps) {
 
   const markdown = generateMarkdown();
 
+  useEffect(() => {
+    setFading(true);
+    const timer = setTimeout(() => setFading(false), 120);
+    return () => clearTimeout(timer);
+  }, [markdown]);
+
   const handleCopy = async () => {
     await navigator.clipboard.writeText(markdown);
     setCopied(true);
@@ -161,13 +168,13 @@ export function MarkdownPreview({ formData }: MarkdownPreviewProps) {
         </Tabs.List>
 
         <Tabs.Content value="preview" className="flex-1 overflow-auto">
-          <div className="prose prose-slate dark:prose-invert max-w-none bg-white dark:bg-slate-800 p-6 rounded-lg border border-slate-200 dark:border-slate-700">
+          <div className={`prose prose-slate dark:prose-invert max-w-none bg-white dark:bg-slate-800 p-6 rounded-lg border border-slate-200 dark:border-slate-700 transition-opacity duration-150 ${fading ? 'opacity-70' : 'opacity-100'}`}>
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
           </div>
         </Tabs.Content>
 
         <Tabs.Content value="raw" className="flex-1 overflow-auto">
-          <pre className="bg-slate-900 text-slate-100 p-6 rounded-lg overflow-x-auto font-mono text-sm">
+          <pre className={`bg-slate-900 text-slate-100 p-6 rounded-lg overflow-x-auto font-mono text-sm transition-opacity duration-150 ${fading ? 'opacity-70' : 'opacity-100'}`}>
             <code>{markdown}</code>
           </pre>
         </Tabs.Content>
