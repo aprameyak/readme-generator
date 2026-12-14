@@ -125,6 +125,9 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
                 rows={6}
                 className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition-colors text-slate-900 dark:text-white resize-none"
               />
+              <p className={`text-xs mt-2 ${userInput.length > 2000 ? 'text-red-600 dark:text-red-400' : userInput.length >= 1800 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`}>
+                {userInput.length} / 2000
+              </p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                 Will intelligently fill in the form fields based on your description. Subsequent uses will build on existing content.
               </p>
