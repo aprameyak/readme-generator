@@ -122,7 +122,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
                 onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
                   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
-                    if (!isGenerating && userInput.trim()) {
+                    if (!isGenerating && userInput.trim() && userInput.length <= 2000) {
                       void handleGenerate();
                     }
                   }
@@ -147,7 +147,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
                 ))}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-                Will intelligently fill in the form fields based on your description. Subsequent uses will build on existing content.
+                Will intelligently fill in the form fields based on your description. Subsequent uses will build on existing content. Press Ctrl+Enter or Cmd+Enter to generate.
               </p>
             </div>
 
