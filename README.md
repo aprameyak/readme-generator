@@ -22,13 +22,13 @@ cd ReadmeGenerator
 npm install
 ```
 
-The AI assistant needs a Google Gemini API key. Create `.env.local` in the project root:
+`GEMINI_API_KEY` is optional for local development. The AI assistant uses it when you want generated fields. Create `.env.local` in the project root only if you want that feature:
 
 ```bash
 GEMINI_API_KEY=your-key-here
 ```
 
-Without the key, the form and preview still work, but the assistant returns an error.
+Without the key, standard form editing and the markdown preview continue to work. The assistant returns an error if you try to generate without a key.
 
 Then run the dev server:
 
