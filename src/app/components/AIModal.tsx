@@ -5,6 +5,12 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { X, Sparkles, Loader2 } from 'lucide-react';
 import { FormData } from './InputSection';
 
+const SAMPLE_PROMPTS = [
+  'A small CLI tool written in Go that syncs dotfiles between machines.',
+  'A full-stack shop built with Next.js, with a product catalog, cart, and checkout.',
+  'A Python library that validates CSV files and prints a short report.',
+];
+
 interface AIModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -128,6 +134,18 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
               <p className={`text-xs mt-2 ${userInput.length > 2000 ? 'text-red-600 dark:text-red-400' : userInput.length >= 1800 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`}>
                 {userInput.length} / 2000
               </p>
+              <div className="flex flex-wrap gap-2 mt-3">
+                {SAMPLE_PROMPTS.map((sample) => (
+                  <button
+                    key={sample}
+                    type="button"
+                    onClick={() => setUserInput(sample)}
+                    className="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
+                  >
+                    {sample.length > 42 ? `${sample.slice(0, 42)}…` : sample}
+                  </button>
+                ))}
+              </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                 Will intelligently fill in the form fields based on your description. Subsequent uses will build on existing content.
               </p>
