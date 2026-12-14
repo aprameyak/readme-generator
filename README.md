@@ -38,6 +38,17 @@ npm run dev
 
 Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
+## Deployment
+
+Build the app and start the production server with:
+
+```bash
+npm run build
+npm run start
+```
+
+`open-next.config.ts` configures OpenNext for Cloudflare Workers. It is used when packaging the app for that target, and it is not required for the standard Next.js build above.
+
 ## Usage
 
 1. Open http://localhost:3000 and click "Start Generating".
