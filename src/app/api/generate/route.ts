@@ -132,12 +132,9 @@ IMPORTANT: Only include fields that should be updated. Omit fields that shouldn'
     // Fallback models in order of preference (all free tier)
     // Using only confirmed valid model names for v1beta API
     const models = [
-      'gemini-2.5-flash-lite',
+      'gemini-3.8-flash',
       'gemini-2.5-flash',
-      'gemini-2.0-flash',
-      'gemini-2.0-flash-lite',
-      'gemini-1.5-flash',
-      'gemini-1.5-flash-8b',
+      'gemini-2.5-flash-lite',
     ];
 
     let lastError: Error | null = null;
