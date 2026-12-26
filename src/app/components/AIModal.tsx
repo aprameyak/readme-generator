@@ -9,6 +9,8 @@ const SAMPLE_PROMPTS = [
   'A small CLI tool written in Go that syncs dotfiles between machines.',
   'A full-stack shop built with Next.js, with a product catalog, cart, and checkout.',
   'A Python library that validates CSV files and prints a short report.',
+  'A browser extension that saves highlighted text to a searchable list.',
+  'A React Native app for tracking daily habits, with offline storage.',
 ];
 
 interface AIModalProps {
