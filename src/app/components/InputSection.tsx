@@ -65,9 +65,13 @@ export function InputSection({
             value={formData.description}
             onChange={(e) => handleChange('description', e.target.value)}
             placeholder="A brief description of your project..."
+            aria-describedby="description-count"
             rows={4}
             className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition-colors text-slate-900 dark:text-white resize-none"
           />
+          <p id="description-count" className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            {formData.description.length} characters
+          </p>
         </div>
 
         {/* Tech Stack Badges */}
