@@ -162,7 +162,7 @@ IMPORTANT: Only include fields that should be updated. Omit fields that shouldn'
               ],
               generationConfig: {
                 temperature: 0.7,
-                maxOutputTokens: 1000,
+                maxOutputTokens: 8192,
                 topP: 0.95,
                 topK: 40,
               },
