@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://readmegenerator.aprameyakannan.com/" },
   metadataBase: process.env.NEXT_PUBLIC_BASE_URL
     ? new URL(process.env.NEXT_PUBLIC_BASE_URL)
     : undefined,
@@ -58,6 +59,19 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "README Studio",
+              url: "https://readmegenerator.aprameyakannan.com/",
+              description:
+                "Create, preview and export a README with technology badges.",
+            }),
+          }}
+        />
         {children}
       </body>
     </html>
