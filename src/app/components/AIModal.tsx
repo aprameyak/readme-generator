@@ -25,6 +25,11 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  function updatePrompt(value: string) {
+    setUserInput(value);
+    setError(null);
+  }
+
   const handleGenerate = async () => {
     if (!userInput.trim()) {
       setError('Please enter some text to generate content.');
@@ -120,10 +125,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
               </label>
               <textarea
                 value={userInput}
-                onChange={(e) => {
-                  setUserInput(e.target.value);
-                  setError(null);
-                }}
+                onChange={(e) => updatePrompt(e.target.value)}
                 onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
                   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
@@ -144,7 +146,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
                   <button
                     key={sample}
                     type="button"
-                    onClick={() => setUserInput(sample)}
+                    onClick={() => updatePrompt(sample)}
                     className="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
                   >
                     {sample.length > 42 ? `${sample.slice(0, 42)}…` : sample}
