@@ -25,6 +25,11 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  function updatePrompt(value: string) {
+    setUserInput(value);
+    setError(null);
+  }
+
   const handleGenerate = async () => {
     if (!userInput.trim()) {
       setError('Please enter some text to generate content.');
@@ -110,7 +115,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
           <div className="space-y-6">
             {error && (
               <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+                <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>
               </div>
             )}
 
@@ -120,11 +125,11 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
               </label>
               <textarea
                 value={userInput}
-                onChange={(e) => setUserInput(e.target.value)}
+                onChange={(e) => updatePrompt(e.target.value)}
                 onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
                   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
-                    if (!isGenerating && userInput.trim() && userInput.length <= 2000) {
+                    if (!isGenerating && userInput.length <= 2000) {
                       void handleGenerate();
                     }
                   }
@@ -141,7 +146,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
                   <button
                     key={sample}
                     type="button"
-                    onClick={() => setUserInput(sample)}
+                    onClick={() => updatePrompt(sample)}
                     className="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
                   >
                     {sample.length > 42 ? `${sample.slice(0, 42)}…` : sample}
@@ -156,7 +161,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
             <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
               <button
                 onClick={handleGenerate}
-                disabled={isGenerating || !userInput.trim()}
+                disabled={isGenerating || !userInput.trim() || userInput.length > 2000}
                 className="w-full flex items-center justify-center gap-2 px-6 py-3 text-white rounded-lg transition-colors shadow-lg disabled:cursor-not-allowed bg-stone-800 hover:bg-stone-900 disabled:bg-slate-400"
               >
                 {isGenerating ? (
