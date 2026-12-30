@@ -56,6 +56,10 @@ npm run start
 3. Optionally click "Smart Generate" and describe the project, for example "A CLI in Go that syncs dotfiles, MIT licensed". Returned fields are merged into the form.
 4. Switch to "Raw Markdown" or click "Copy" and paste the result into your repo's `README.md`.
 
+### Keyboard shortcuts
+
+In Smart Generate, press **Ctrl+Enter** on Windows or Linux, or **Cmd+Enter** on macOS, to send your description. Use **Enter** on its own to start a new line. Review the preview before copying the Markdown.
+
 ## How it works
 
 - `src/app/page.tsx` holds the form state and lays out the input panel, preview, and assistant modal.

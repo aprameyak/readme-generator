@@ -110,7 +110,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
           <div className="space-y-6">
             {error && (
               <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+                <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>
               </div>
             )}
 
@@ -120,11 +120,14 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
               </label>
               <textarea
                 value={userInput}
-                onChange={(e) => setUserInput(e.target.value)}
+                onChange={(e) => {
+                  setUserInput(e.target.value);
+                  setError(null);
+                }}
                 onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
                   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
-                    if (!isGenerating && userInput.trim() && userInput.length <= 2000) {
+                    if (!isGenerating && userInput.length <= 2000) {
                       void handleGenerate();
                     }
                   }
@@ -156,7 +159,7 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
             <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
               <button
                 onClick={handleGenerate}
-                disabled={isGenerating || !userInput.trim()}
+                disabled={isGenerating || !userInput.trim() || userInput.length > 2000}
                 className="w-full flex items-center justify-center gap-2 px-6 py-3 text-white rounded-lg transition-colors shadow-lg disabled:cursor-not-allowed bg-stone-800 hover:bg-stone-900 disabled:bg-slate-400"
               >
                 {isGenerating ? (

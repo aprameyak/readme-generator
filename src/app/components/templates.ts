@@ -146,12 +146,11 @@ export const techBadgeMap: { [key: string]: string } = {
 };
 
 function generateFallbackBadge(tech: string): string {
-  // shields.io encoding: underscores → __, dashes → --, spaces → _
-  const encoded = tech
-    .replace(/_/g, '__')
-    .replace(/-/g, '--')
-    .replace(/ /g, '_');
-  return `![${tech}](https://img.shields.io/badge/${encoded}-555555?style=for-the-badge)`;
+  const label = tech.replace(/[\r\n]+/g, ' ');
+  const alt = label.replace(/[\\[\]]/g, '\\$&');
+  const encoded = encodeURIComponent(label.replace(/[_-]/g, '$&$&').replace(/ /g, '_'))
+    .replace(/\(/g, '%28').replace(/\)/g, '%29');
+  return `![${alt}](https://img.shields.io/badge/${encoded}-555555?style=for-the-badge)`;
 }
 
 export function generateTechBadges(techStack: string): string {
@@ -166,7 +165,7 @@ export function generateTechBadges(techStack: string): string {
     if (seen.has(normalized)) return;
     seen.add(normalized);
 
-    const badge = techBadgeMap[normalized] ?? generateFallbackBadge(tech);
+    const badge = Object.hasOwn(techBadgeMap, normalized) ? techBadgeMap[normalized] : generateFallbackBadge(tech);
     badges.push(badge);
   });
 
